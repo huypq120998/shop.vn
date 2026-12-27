@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: shopvn
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:shopvn}}
+    username: ${DB_USER:shopvn}
+    password: ${DB_PASSWORD:shopvn}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # Flyway tạo bảng, Hibernate chỉ kiểm tra entity có khớp không
+    properties:
+      hibernate:
+        format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 3MB
+      max-request-size: 4MB
+
+server:
+  port: ${PORT:8080}
+
+app:
+  jwt:
+    # Khóa ký JWT, ít nhất 32 ký tự. Khi deploy PHẢI đặt biến JWT_SECRET khác giá trị này.
+    secret: ${JWT_SECRET:doi-khoa-nay-khi-deploy-dai-it-nhat-32-ky-tu}
+  # Chạy https (lúc deploy) thì đặt true để cookie chỉ gửi qua https
+  cookie-secure: ${COOKIE_SECURE:false}
+  admin:
+    # Tài khoản quản trị được tạo lúc khởi động nếu chưa có. Khi deploy PHẢI đổi mật khẩu.
+    email: ${ADMIN_EMAIL:admin@shopvn.vn}
+    password: ${ADMIN_PASSWORD:admin12345}
+  # Tạo sẵn danh mục, sản phẩm, mã giảm giá mẫu khi database còn trống
+  sample-data: ${SAMPLE_DATA:true}
+
+logging:
+  level:
+    # In ra mọi câu SQL Hibernate chạy. Thấy rối thì đổi thành info.
+    org.hibernate.SQL: ${SQL_LOG_LEVEL:debug}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method

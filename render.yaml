@@ -1,0 +1,34 @@
+# Bản thiết kế (Blueprint) cho Render: tạo database + một web service.
+# Hướng dẫn từng bước: DEPLOY.md
+databases:
+  - name: shopvn-db
+    plan: free
+    databaseName: shopvn
+    user: shopvn
+
+services:
+  - type: web
+    name: shopvn
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: DB_HOST
+        fromDatabase: { name: shopvn-db, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: shopvn-db, property: port }
+      - key: DB_NAME
+        fromDatabase: { name: shopvn-db, property: database }
+      - key: DB_USER
+        fromDatabase: { name: shopvn-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: shopvn-db, property: password }
+      - key: JWT_SECRET
+        generateValue: true          # Render tự tạo một khóa ngẫu nhiên
+      - key: COOKIE_SECURE
+        value: "true"                # Render chạy https
+      - key: ADMIN_PASSWORD
+        sync: false                  # Render hỏi lúc tạo: đặt mật khẩu quản trị của riêng m
+      - key: SQL_LOG_LEVEL
+        value: info

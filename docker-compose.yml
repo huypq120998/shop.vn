@@ -1,0 +1,31 @@
+# Chỉ database (khi code bằng IntelliJ và VS Code):
+#   docker compose up -d db
+#
+# Cả app giống lúc deploy (database + app), rồi mở http://localhost:8080 :
+#   docker compose up --build
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: shopvn
+      POSTGRES_USER: shopvn
+      POSTGRES_PASSWORD: shopvn   # chỉ dùng ở máy cá nhân
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["db-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shopvn"]
+      interval: 3s
+      retries: 20
+
+  app:
+    build: .
+    profiles: ["full"]   # chỉ chạy khi gọi: docker compose --profile full up --build
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/shopvn
+      SQL_LOG_LEVEL: info
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      db: { condition: service_healthy }
+
+volumes:
+  db-data:

@@ -1,0 +1,43 @@
+/* Màu chủ đạo của shop. Element Plus đọc các biến này để tô nút, link, ô đang chọn... */
+:root {
+  --el-color-primary: #d9480f;
+  --el-color-primary-light-3: #e47f57;
+  --el-color-primary-light-5: #eca487;
+  --el-color-primary-light-7: #f4c8b7;
+  --el-color-primary-light-8: #f7dacf;
+  --el-color-primary-light-9: #fbede7;
+  --el-color-primary-dark-2: #ae3a0c;
+  --el-border-radius-base: 8px;
+  --el-font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --shop-bg: #f6f5f3;
+  --shop-ink: #1f2328;
+  --shop-muted: #6b7280;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--el-font-family);
+  background: var(--shop-bg);
+  color: var(--shop-ink);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+.page-title { font-size: 26px; font-weight: 700; margin: 24px 0 16px; }
+.muted { color: var(--shop-muted); }
+.card {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #ebe9e5;
+  padding: 20px;
+}
+.price { color: var(--el-color-primary); font-weight: 700; }
+.grid-products {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+.section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 32px 0 12px; }
+.section-head h2 { margin: 0; font-size: 22px; }
