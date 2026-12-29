@@ -51,6 +51,13 @@ export const cartApi = {
   checkCoupon: (code: string) => post<CouponCheck>("/coupons/check", { code }),
 };
 
+export const wishlistApi = {
+  list: () => get<ProductCard[]>("/wishlist"),
+  ids: () => get<number[]>("/wishlist/ids"),
+  add: (productId: number) => put<void>(`/wishlist/${productId}`),
+  remove: (productId: number) => del(`/wishlist/${productId}`),
+};
+
 export const orderApi = {
   place: (input: CheckoutInput) => post<OrderDetail>("/orders", input),
   mine: (page: number) => get<Page<OrderSummary>>("/orders", { page }),

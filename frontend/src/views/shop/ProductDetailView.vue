@@ -10,6 +10,7 @@ import ProductImage from "@/components/ProductImage.vue";
 import { useAuthStore } from "@/stores/auth";
 import { useCartStore } from "@/stores/cart";
 import { dateOnly, money, showError } from "@/utils/format";
+import WishlistButton from "@/components/WishlistButton.vue";
 
 const route = useRoute();
 const router = useRouter();
@@ -138,6 +139,7 @@ async function saveReview() {
           <el-button size="large" type="primary" :disabled="product.stock === 0" :loading="adding" @click="addToCart(true)">
             Mua ngay
           </el-button>
+            <WishlistButton :product-id="product.id" :size="40" />
         </div>
         <el-alert type="info" :closable="false" class="ship">Miễn phí giao hàng cho đơn từ 500.000đ</el-alert>
       </div>

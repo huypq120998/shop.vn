@@ -4,9 +4,11 @@ import { ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "@/stores/auth";
 import { useCartStore } from "@/stores/cart";
+import { useWishlistStore } from "@/stores/wishlist";
 
 const auth = useAuthStore();
 const cart = useCartStore();
+const wishlist = useWishlistStore();
 const router = useRouter();
 const route = useRoute();
 const keyword = ref("");
@@ -14,7 +16,15 @@ const keyword = ref("");
 // Đăng nhập rồi thì tải giỏ hàng để hiện số trên biểu tượng
 watch(
   () => auth.user,
-  (u) => (u ? cart.load().catch(() => {}) : cart.reset()),
+  (u) => {
+    if (u) {
+      cart.load().catch(() => {});
+      wishlist.load().catch(() => {});
+    } else {
+      cart.reset();
+      wishlist.reset();
+    }
+  },
   { immediate: true },
 );
 
